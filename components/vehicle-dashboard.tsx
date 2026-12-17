@@ -56,8 +56,8 @@ export default function VehicleDashboard() {
         <button className="workspace-switch" type="button"><span className="workspace-avatar">N</span><span><strong>Northstar Logistics</strong><small>Operations team</small></span><ChevronDown size={15} /></button>
         <div className="nav-group-label">MONITOR</div>
         <nav className="primary-nav" aria-label="Main navigation">
-          <a className="nav-link active" href="#overview"><Layers2 size={17} />Overview<span className="nav-count">3</span></a>
-          <a className="nav-link" href="#vehicles"><Truck size={17} />Vehicles</a>
+          <a className="nav-link active" href="#overview" aria-label="Overview"><Layers2 size={17} />Overview<span className="nav-count">3</span></a>
+          <a className="nav-link" href="#vehicles" aria-label="Vehicles"><Truck size={17} />Vehicles</a>
           <a className="nav-link" href="#map"><MapPinned size={17} />Live map</a>
           <a className="nav-link" href="#activity"><Activity size={17} />Activity log<span className="nav-dot" /></a>
         </nav>
@@ -76,11 +76,11 @@ export default function VehicleDashboard() {
       <section className="main-area" id="overview">
         <header className="topbar">
           <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><strong>Overview</strong></div>
-          <div className="topbar-actions"><span className="demo-badge"><span />DEMO DATA</span><button className="icon-button notification-button" type="button" aria-label="Notifications"><Bell size={18} /><i /></button><span className="topbar-divider" /><span className="today-label"><Clock3 size={15} />Today, Oct 24</span></div>
+          <div className="topbar-actions"><span className="demo-badge"><span />DEMO DATA</span><button className="icon-button notification-button" type="button" aria-label="Notifications"><Bell size={18} /><i /></button><span className="topbar-divider" /><span className="today-label"><Clock3 size={15} />Today, Dec 17</span></div>
         </header>
 
         <div className="content-wrap">
-          <div className="page-heading"><div><p className="eyebrow">FRIDAY, OCTOBER 24, 2025 <span>·</span> LIVE OPERATIONS</p><h1>Good morning, Alex <span className="heading-spark">↗</span></h1><p className="subheading">Here&apos;s what&apos;s happening across your fleet today.</p></div><button className="outline-button" type="button" onClick={() => setNotice('Demo data refreshed. No live vehicle connection is configured.')}><Radio size={15} />Refresh data</button></div>
+          <div className="page-heading"><div><p className="eyebrow">THURSDAY, DECEMBER 17, 2026 <span>·</span> LIVE OPERATIONS</p><h1>Good morning, Alex <span className="heading-spark">↗</span></h1><p className="subheading">Here&apos;s what&apos;s happening across your fleet today.</p></div><button className="outline-button" type="button" onClick={() => setNotice('Demo data refreshed. No live vehicle connection is configured.')}><Radio size={15} />Refresh data</button></div>
 
           {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={15} /></button></div>}
 
@@ -93,7 +93,7 @@ export default function VehicleDashboard() {
 
           <section className="map-section" id="map">
             <div className="section-heading map-heading"><div><div className="section-title-row"><h2>Live fleet map</h2><span className="live-pill"><i />LIVE</span></div><p>Vehicle positions and recent route activity</p></div><div className="map-tools"><div className="range-switch" role="group" aria-label="Map time range">{['Live', 'Today'].map((item) => <button type="button" key={item} className={range === item ? 'range-active' : ''} onClick={() => setRange(item)}>{item}</button>)}</div><button type="button" className="icon-button map-layer-button" aria-label="Map layers"><Layers2 size={16} /></button></div></div>
-            <div className="map-layout"><div className="map-canvas"><VehicleMap /><div className="map-overlay-tag"><span className="map-location-icon"><MapPinned size={13} /></span><span><strong>Bengaluru, India</strong><small>3 vehicles in view</small></span></div><div className="map-attribution-note">Sample GPS coordinates · OpenStreetMap</div><button type="button" className="map-focus-button" aria-label="Center map"><Crosshair size={16} /></button></div>
+            <div className="map-layout"><div className="map-canvas"><VehicleMap selectedVehicleId={selected} onSelectVehicle={setSelected} /><div className="map-overlay-tag"><span className="map-location-icon"><MapPinned size={13} /></span><span><strong>Bengaluru, India</strong><small>3 vehicles in view</small></span></div><div className="map-attribution-note">Sample GPS coordinates · OpenStreetMap</div><button type="button" className="map-focus-button" aria-label="Center map"><Crosshair size={16} /></button></div>
               <aside className="vehicle-panel" id="vehicles"><div className="vehicle-panel-head"><div><h3>Vehicles <span>03</span></h3><p>Click to view on map</p></div><button type="button" className="icon-button small-icon-button" aria-label="Vehicle options"><MoreHorizontal size={17} /></button></div><label className="search-box"><Search size={15} /><input aria-label="Search vehicles" placeholder="Search vehicles" value={search} onChange={(event) => setSearch(event.target.value)} /></label><div className="vehicle-list">{visibleVehicles.map((vehicle) => <button type="button" key={vehicle.id} className={`vehicle-row ${selected === vehicle.id ? 'vehicle-selected' : ''}`} onClick={() => { setSelected(vehicle.id); setLocked(false) }}><span className="vehicle-symbol"><Truck size={17} /></span><span className="vehicle-copy"><strong>{vehicle.id}<span className="vehicle-state-dot" /></strong><small>{vehicle.name}</small><span className="vehicle-place"><MapPinned size={11} />{vehicle.place}</span></span><span className="vehicle-speed"><strong>{vehicle.speed}</strong><small>km/h</small></span></button>)}</div><div className="panel-divider" /><div className="selected-vehicle-label">SELECTED VEHICLE</div><div className="selected-vehicle"><div className="selected-icon"><Truck size={17} /></div><div className="selected-name"><strong>{activeVehicle.id}</strong><small>{activeVehicle.name}</small></div><button type="button" className={`sim-lock ${locked ? 'sim-lock-on' : ''}`} onClick={toggleSimulation} aria-label={`Simulation only: mark ${activeVehicle.id} ${locked ? 'unlocked' : 'locked'}`} title="UI simulation only"><LockKeyhole size={15} /></button></div><div className="simulation-note">Demo control only · no vehicle connection</div></aside>
             </div>
           </section>
